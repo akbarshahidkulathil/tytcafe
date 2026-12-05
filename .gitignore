@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output (GitHub Actions builds this automatically)
+dist/
+
+# Generated download packages
+public/downloads/
+.export-cache/
+.website-exports/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Test / screenshot artifacts
+.shots/
+*.png.tmp

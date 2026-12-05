@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-sans: "DM Sans", "Helvetica Neue", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-cream-50: #fcf7ef;
+  --color-cream-100: #f7efe3;
+  --color-cream-200: #f0e3d1;
+  --color-cream-300: #e5d3bb;
+  --color-cream-400: #d4bca0;
+
+  --color-cocoa-400: #a17c62;
+  --color-cocoa-500: #8a6046;
+  --color-cocoa-600: #704934;
+  --color-cocoa-700: #593725;
+  --color-cocoa-800: #432719;
+  --color-cocoa-900: #351e13;
+  --color-cocoa-950: #24120b;
+
+  --color-terracotta-400: #d6825e;
+  --color-terracotta-500: #c46a46;
+  --color-terracotta-600: #a95233;
+
+  --color-caramel-300: #dfb98a;
+  --color-caramel-400: #cfa06a;
+  --color-caramel-500: #bb894f;
+
+  --color-sage-400: #9ca17d;
+  --color-sage-500: #7f8662;
+
+  --shadow-soft: 0 18px 45px -22px rgba(53, 30, 19, 0.28);
+  --shadow-card: 0 22px 60px -30px rgba(53, 30, 19, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-cocoa-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 118px;
+}
+
+::selection {
+  background: var(--color-terracotta-500);
+  color: var(--color-cream-50);
+}
+
+/* A warm paper-grain texture that sits under all layout content */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(67, 39, 25, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise-in 0.5s ease-out both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-drawer {
+  animation: drawer-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-floaty,
+  .animate-spin-slow,
+  .animate-rise,
+  .animate-drawer,
+  .animate-fade,
+  .animate-toast {
+    animation: none !important;
+  }
+}
