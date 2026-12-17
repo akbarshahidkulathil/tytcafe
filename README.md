@@ -55,6 +55,29 @@ The deployable site is generated in `dist/`.
 - **Menu and prices:** `menuSections` in `src/data/menu.ts`
 - **Photos:** replace files in `public/images/` using the same filenames
 
+## Photos in the published single file
+
+The live GitHub Pages site is the compiled `index.html` at the repository root.
+It must not fetch photos from a URL: a Pages *project* site is served from
+`https://USERNAME.github.io/REPOSITORY/`, where an absolute `/images/...` path
+resolves to `https://USERNAME.github.io/images/...` and 404s. That is exactly
+what broke every photo on the live site.
+
+Photos are embedded in that file as data URIs and resolved through
+`globalThis.__TYT_EMBEDDED_ASSETS__`:
+
+```bash
+python3 scripts/embed-images.py          # embed public/images/*.jpg into index.html
+python3 scripts/embed-images.py --check  # verify every photo reference is embedded
+```
+
+Run it after replacing a photo, then commit `index.html` together with
+`public/images/`. The embedded copy is downscaled to its display size (1100 px
+for the hero and story photos, 800 px elsewhere); the full-resolution originals
+in `public/images/` are never modified. `vite.config.ts` also sets `base: "./"`,
+so `npm run build -- --base=./` now emits relative URLs rather than absolute
+ones.
+
 ## Free hosting on GitHub Pages
 
 This repository includes `.github/workflows/deploy.yml`. The workflow builds the
